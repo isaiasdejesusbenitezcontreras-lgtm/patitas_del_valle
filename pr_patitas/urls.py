@@ -19,6 +19,7 @@ urlpatterns = [
     path('agenda/', include('app_agenda.urls')),
     path('pedidos/', include('app_pedidos.urls')),
     path('usuarios/', include('app_usuarios.urls')),
+    path('perfil/', views.perfil, name='perfil'),
 ]
 
 
