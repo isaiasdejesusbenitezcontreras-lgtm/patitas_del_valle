@@ -40,7 +40,7 @@ INSTALLED_APPS = [
     'app_usuarios',
     'app_catalogo',
     'app_pedidos',
-    'app_agendas',
+    'app_agenda',
 ]
 
 MIDDLEWARE = [

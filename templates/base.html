@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="Patitas del Valle: tienda y agenda de servicios para mascotas en Cali.">
+  <title>{% block titulo %}Inicio{% endblock %} | Patitas del Valle · Cali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{% static 'css/patitas.css' %}" rel="stylesheet">
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark barra-patitas sticky-top">
+    <div class="container">
+      <a class="navbar-brand marca" href="{% url 'inicio' %}"><span class="marca-icono">🐾</span><span>Patitas <b>del
+            Valle</b><small>CALI · COLOMBIA</small></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu"
+        aria-expanded="false" aria-label="Mostrar menú"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto ms-lg-4">
+          <li class="nav-item"><a class="nav-link" href="{% url 'inicio' %}">Inicio</a></li>
+          {# menu-izquierda #}
+          <li class="nav-item"><a class="nav-link" href="{% url 'lista_productos' %}">Tienda</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'lista_servicios' %}">Servicios</a></li>
+          {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'mis_pedidos' %}">Mis pedidos</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'mis_citas' %}">Mis citas</a></li>
+          {% endif %}
+        </ul>
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          {# menu-carrito #}
+          <li class="nav-item"><a class="nav-link enlace-carrito" href="{% url 'ver_carrito' %}">Carrito <span
+                class="contador-carrito">{{ carrito_cantidad|default:0 }}</span></a></li>
+          {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'perfil' %}">{{ user.first_name|default:user.username
+              }}</a></li>
+          <li class="nav-item"><a class="btn btn-nav-secundario" href="{% url 'logout' %}">Salir</a></li>
+          {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Ingresar</a></li>
+          <li class="nav-item"><a class="btn btn-nav" href="{% url 'registro' %}">Crear cuenta</a></li>
+          {% endif %}
+          {# menu-derecha #}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="contenido-principal">
+    <div class="container py-4 py-lg-5">
+      {% for mensaje in messages %}
+      <div class="alert alert-{{ mensaje.tags }} alert-dismissible fade show aviso-sitio" role="alert">
+        {{ mensaje }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+      </div>
+      {% endfor %}
+      {% block contenido %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="pie-patitas">
+    <div class="container py-5">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-5"><a class="marca marca-footer" href="{% url 'inicio' %}"><span
+              class="marca-icono">🐾</span><span>Patitas <b>del Valle</b><small>CALI · COLOMBIA</small></span></a>
+          <p class="footer-descripcion mt-3">Bienestar, cuidado y felicidad para quienes hacen parte de nuestra familia.
+          </p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="footer-titulo">Explora</h2><a href="{% url 'lista_productos' %}">Tienda</a><a
+            href="{% url 'lista_servicios' %}">Servicios</a>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h2 class="footer-titulo">Estamos para ayudarte</h2>
+          <p>Cali, Valle del Cauca</p>
+          <p>Proyecto integrador · Desarrollo web con Django</p>
+        </div>
+      </div>
+      <div class="footer-final mt-4 pt-3">© {% now "Y" %} Patitas del Valle. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,3 +1,4 @@
 from django.shortcuts import render
 
-# Create your views here.
+def lista_servicios(request):
+    return render(request, 'agenda/lista_servicios.html')
