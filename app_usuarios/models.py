@@ -16,7 +16,7 @@ class Mascota(models.Model):
         ('GATO', 'Gato'),
         ('OTRA', 'Otra')      
     ]
-    propitario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='mascotas')
+    propietario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='mascotas')
     nombre = models.CharField(max_length=100)
     especie = models.CharField(max_length=10, choices=ESPECIES)
     raza = models.CharField(max_length=100)
