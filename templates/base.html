@@ -35,6 +35,10 @@
           <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'mis_pedidos' %}">Mis pedidos</a></li>
           <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'mis_citas' %}">Mis citas</a></li>
           {% endif %}
+          {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'mis_pedidos' %}">Mis pedidos</a></li>
+          {# menu-citas #}
+          {% endif %}
           {# menu-izquierda #}
         </ul>
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
