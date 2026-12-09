@@ -19,6 +19,9 @@
 
     {% if producto.stock > 0 %}
     <p class="text-success">Unidades disponibles: {{ producto.stock }}</p>
+    {% if producto.stock > 0 and producto.stock < 5 %}
+    <p class="text-warning fw-bold">¡Quedan pocas unidades!</p>
+    {% endif %}
     {# formulario-carrito #}
     {% else %}
     <p class="text-danger fw-bold">Producto agotado por el momento.</p>

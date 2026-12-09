@@ -136,3 +136,6 @@ MESSAGE_TAGS = {mensajes.ERROR: 'danger',}
 
 LOGIN_URL = "/usuarios/login"
 SESSION_COOKIE_AGE = 60 * 60 * 24
+
+USE_THOUSAND_SEPARATOR = True
+

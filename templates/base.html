@@ -18,36 +18,51 @@
 <body>
   <nav class="navbar navbar-expand-lg navbar-dark barra-patitas sticky-top">
     <div class="container">
-      <a class="navbar-brand marca" href="{% url 'inicio' %}"><span class="marca-icono">🐾</span><span>Patitas <b>del
-            Valle</b><small>CALI · COLOMBIA</small></span></a>
+      <a class="navbar-brand marca text-nowrap" href="{% url 'inicio' %}">
+        <span class="marca-icono">🐾</span>
+        <span>Patitas <b>del Valle</b><small>CALI · COLOMBIA</small></span>
+      </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu"
-        aria-expanded="false" aria-label="Mostrar menú"><span class="navbar-toggler-icon"></span></button>
+        aria-expanded="false" aria-label="Mostrar menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
       <div class="collapse navbar-collapse" id="menu">
-        <ul class="navbar-nav me-auto ms-lg-4">
-          <li class="nav-item"><a class="nav-link" href="{% url 'inicio' %}">Inicio</a></li>
-          {# menu-izquierda #}
-          <li class="nav-item"><a class="nav-link" href="{% url 'lista_productos' %}">Tienda</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'lista_servicios' %}">Servicios</a></li>
+        <ul class="navbar-nav me-auto ms-lg-4 align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'inicio' %}">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'lista_productos' %}">Tienda</a></li>
+          <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'lista_servicios' %}">Servicios</a></li>
           {% if user.is_authenticated %}
-          <li class="nav-item"><a class="nav-link" href="{% url 'mis_pedidos' %}">Mis pedidos</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'mis_citas' %}">Mis citas</a></li>
+          <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'mis_pedidos' %}">Mis pedidos</a></li>
+          <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'mis_citas' %}">Mis citas</a></li>
           {% endif %}
+          {# menu-izquierda #}
         </ul>
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
           {# menu-carrito #}
-          <li class="nav-item"><a class="nav-link enlace-carrito" href="{% url 'ver_carrito' %}">Carrito <span
-                class="contador-carrito">{{ carrito_cantidad|default:0 }}</span></a></li>
+          <li class="nav-item">
+            <a class="nav-link enlace-carrito text-nowrap" href="{% url 'ver_carrito' %}">
+              Carrito <span class="contador-carrito">{{ carrito_cantidad|default:0 }}</span>
+            </a>
+          </li>
           {% if user.is_authenticated %}
-          <li class="nav-item"><a class="nav-link" href="{% url 'perfil' %}">👤 {{ user.first_name|default:user.username }}</a></li>
+          <li class="nav-item">
+            <a class="nav-link text-nowrap" href="{% url 'perfil' %}">{{ user.first_name|default:user.username }}</a>
+          </li>
           <li class="nav-item">
             <form method="post" action="{% url 'logout' %}" class="d-inline">
               {% csrf_token %}
-              <button type="submit" class="btn btn-link nav-link">Cerrar sesión</button>
+              <button type="submit" class="btn btn-link nav-link text-nowrap">Cerrar sesión</button>
             </form>
           </li>
           {% else %}
-          <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Ingresar</a></li>
-          <li class="nav-item"><a class="btn btn-nav" href="{% url 'registro' %}">Crear cuenta</a></li>
+          <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'login' %}">Ingresar</a></li>
+          <li class="nav-item"><a class="btn btn-nav text-nowrap" href="{% url 'registro' %}">Crear cuenta</a></li>
+          {% endif %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'lista_productos' %}">Productos</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'lista_servicios' %}">Servicios</a></li>
+          {% if perms.app_catalogo.change_producto %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}">Administración</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'inicializar' %}">Cargar datos de ejemplo</a></li>
           {% endif %}
           {# menu-derecha #}
         </ul>
@@ -70,14 +85,17 @@
   <footer class="pie-patitas">
     <div class="container py-5">
       <div class="row g-4 align-items-start">
-        <div class="col-lg-5"><a class="marca marca-footer" href="{% url 'inicio' %}"><span
-              class="marca-icono">🐾</span><span>Patitas <b>del Valle</b><small>CALI · COLOMBIA</small></span></a>
-          <p class="footer-descripcion mt-3">Bienestar, cuidado y felicidad para quienes hacen parte de nuestra familia.
-          </p>
+        <div class="col-lg-5">
+          <a class="marca marca-footer" href="{% url 'inicio' %}">
+            <span class="marca-icono">🐾</span>
+            <span>Patitas <b>del Valle</b><small>CALI · COLOMBIA</small></span>
+          </a>
+          <p class="footer-descripcion mt-3">Bienestar, cuidado y felicidad para quienes hacen parte de nuestra familia.</p>
         </div>
         <div class="col-6 col-lg-3">
-          <h2 class="footer-titulo">Explora</h2><a href="{% url 'lista_productos' %}">Tienda</a><a
-            href="{% url 'lista_servicios' %}">Servicios</a>
+          <h2 class="footer-titulo">Explora</h2>
+          <a href="{% url 'lista_productos' %}">Tienda</a>
+          <a href="{% url 'lista_servicios' %}">Servicios</a>
         </div>
         <div class="col-6 col-lg-4">
           <h2 class="footer-titulo">Estamos para ayudarte</h2>
