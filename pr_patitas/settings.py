@@ -135,4 +135,4 @@ from django.contrib.messages import constants as mensajes
 MESSAGE_TAGS = {mensajes.ERROR: 'danger',}
 
 LOGIN_URL = "/usuarios/login"
-SESSION_COOKIE_AGE = 60 * 60 * 24 * 7
+SESSION_COOKIE_AGE = 60 * 60 * 24

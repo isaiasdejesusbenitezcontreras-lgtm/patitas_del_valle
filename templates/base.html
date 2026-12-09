@@ -38,7 +38,7 @@
           <li class="nav-item"><a class="nav-link enlace-carrito" href="{% url 'ver_carrito' %}">Carrito <span
                 class="contador-carrito">{{ carrito_cantidad|default:0 }}</span></a></li>
           {% if user.is_authenticated %}
-          <li class="nav-item"><a class="nav-link" href="{% url 'perfil' %}">{{ user.first_name|default:user.username }}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'perfil' %}">👤 {{ user.first_name|default:user.username }}</a></li>
           <li class="nav-item">
             <form method="post" action="{% url 'logout' %}" class="d-inline">
               {% csrf_token %}

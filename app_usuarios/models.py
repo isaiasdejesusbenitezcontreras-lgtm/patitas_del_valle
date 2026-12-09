@@ -20,7 +20,7 @@ class Mascota(models.Model):
     nombre = models.CharField(max_length=100)
     especie = models.CharField(max_length=10, choices=ESPECIES)
     raza = models.CharField(max_length=100)
-    edad = models.PositiveSmallIntegerField(default=1, verbose_name='Edad (años)')
+    edad_anios = models.PositiveSmallIntegerField(default=1, verbose_name='Edad (años)')
 
     def __str__(self):
         return f"{self.nombre} ({self.get_especie_display()})"
