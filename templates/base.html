@@ -38,7 +38,10 @@
           {# menu-izquierda #}
         </ul>
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-          {# menu-carrito #}
+         <li class="nav-item">
+            <a class="nav-link" href="{% url 'ver_carrito' %}">🛒 Carrito
+              <span class="badge bg-warning text-dark">{{ carrito_cantidad }}</span></a>
+          </li>
           <li class="nav-item">
             <a class="nav-link enlace-carrito text-nowrap" href="{% url 'ver_carrito' %}">
               Carrito <span class="contador-carrito">{{ carrito_cantidad|default:0 }}</span>
