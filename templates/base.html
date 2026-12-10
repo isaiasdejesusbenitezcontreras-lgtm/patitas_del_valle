@@ -35,17 +35,9 @@
           <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'mis_pedidos' %}">Mis pedidos</a></li>
           <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'mis_citas' %}">Mis citas</a></li>
           {% endif %}
-          {% if user.is_authenticated %}
-          <li class="nav-item"><a class="nav-link" href="{% url 'mis_pedidos' %}">Mis pedidos</a></li>
-         <li class="nav-item"><a class="nav-link" href="{% url 'mis_citas' %}">Mis citas</a></li>
-          {% endif %}
           {# menu-izquierda #}
         </ul>
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-         <li class="nav-item">
-            <a class="nav-link" href="{% url 'ver_carrito' %}">🛒 Carrito
-              <span class="badge bg-warning text-dark">{{ carrito_cantidad }}</span></a>
-          </li>
           <li class="nav-item">
             <a class="nav-link enlace-carrito text-nowrap" href="{% url 'ver_carrito' %}">
               Carrito <span class="contador-carrito">{{ carrito_cantidad|default:0 }}</span>
@@ -65,11 +57,9 @@
           <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'login' %}">Ingresar</a></li>
           <li class="nav-item"><a class="btn btn-nav text-nowrap" href="{% url 'registro' %}">Crear cuenta</a></li>
           {% endif %}
-          <li class="nav-item"><a class="nav-link" href="{% url 'lista_productos' %}">Productos</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'lista_servicios' %}">Servicios</a></li>
           {% if perms.app_catalogo.change_producto %}
-          <li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}">Administración</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'inicializar' %}">Cargar datos de ejemplo</a></li>
+          <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'admin:index' %}">Administración</a></li>
+          <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'inicializar' %}">Cargar datos de ejemplo</a></li>
           {% endif %}
           {# menu-derecha #}
         </ul>
