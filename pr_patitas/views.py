@@ -8,4 +8,4 @@ def inicio(request):
 
 @login_required
 def perfil(request):
-    return render(request, "perfil.html")
+    return render(request, "app_usuarios/perfil.html",)
