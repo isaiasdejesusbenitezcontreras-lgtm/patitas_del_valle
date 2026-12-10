@@ -31,6 +31,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    "jazzmin",
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -42,6 +43,14 @@ INSTALLED_APPS = [
     'app_pedidos',
     'app_agenda',
 ]
+JAZZMIN_SETTINGS = {
+    "site_title": "Patitas del Valle Admin",
+    "site_header": "Patitas del Valle",
+    "site_brand": "Patitas del Valle",
+    "welcome_sign": "Bienvenido al panel de Patitas del Valle",
+    "copyright": "Patitas del Valle · Cali",
+    "show_ui_builder": True,  # Permite probar temas/colores en el navegador y copiar los ajustes
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
