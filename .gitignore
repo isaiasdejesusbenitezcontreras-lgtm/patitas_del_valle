@@ -1,4 +1,15 @@
+# Entorno virtual y base de datos local
 ev_entorno/
 db.sqlite3
+
+# Archivos multimedia y es
 media/
 staticfiles/
+
+# Caché de Python y pytest
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Reportes temporales generados por pytest
+resultados.xml

@@ -1,0 +1,42 @@
+﻿Archivo de pruebas;Prueba;Resultado;Segundos
+pruebas/test_agenda_pytest;test_cita_valida_no_tiene_errores;PASÓ;1.085
+pruebas/test_agenda_pytest;test_reglas_de_horario[domingo];PASÓ;0.638
+pruebas/test_agenda_pytest;test_reglas_de_horario[antes de abrir];PASÓ;0.553
+pruebas/test_agenda_pytest;test_reglas_de_horario[a la hora de cierre];PASÓ;0.573
+pruebas/test_agenda_pytest;test_reglas_de_horario[minutos 15];PASÓ;0.572
+pruebas/test_agenda_pytest;test_formato_de_fecha_invalido;PASÓ;0.564
+pruebas/test_agenda_pytest;test_sin_mascota_es_error;PASÓ;0.004
+pruebas/test_carrito_pytest;test_agregar_guarda_en_la_sesion;PASÓ;0.048
+pruebas/test_carrito_pytest;test_no_se_puede_superar_el_stock;PASÓ;0.008
+pruebas/test_carrito_pytest;test_cantidades_raras_no_rompen_el_sitio[3-3];PASÓ;0.011
+pruebas/test_carrito_pytest;test_cantidades_raras_no_rompen_el_sitio[abc-1];PASÓ;0.011
+pruebas/test_carrito_pytest;test_cantidades_raras_no_rompen_el_sitio[-1];PASÓ;0.01
+pruebas/test_carrito_pytest;test_cantidades_raras_no_rompen_el_sitio[0-1];PASÓ;0.014
+pruebas/test_carrito_pytest;test_agregar_requiere_post;PASÓ;0.01
+pruebas/test_carrito_pytest;test_total_del_carrito;PASÓ;0.049
+pruebas/test_carrito_pytest;test_vaciar;PASÓ;0.007
+pruebas/test_catalogo_pytest;test_catalogo_muestra_producto_disponible;PASÓ;0.015
+pruebas/test_catalogo_pytest;test_catalogo_oculta_producto_no_disponible;PASÓ;0.013
+pruebas/test_catalogo_pytest;test_detalle_de_producto_inexistente_da_404;PASÓ;0.011
+pruebas/test_catalogo_pytest;test_mascota_con_edad_invalida_no_se_crea;PASÓ;0.573
+pruebas/test_catalogo_pytest;test_cancelar_cita_cambia_el_estado;PASÓ;0.595
+pruebas/test_pedidos_pytest;test_pedido_descuenta_inventario;PASÓ;0.62
+pruebas/test_pedidos_pytest;test_pedido_sin_direccion_no_se_crea;PASÓ;0.576
+pruebas/test_pedidos_pytest;test_precio_congelado;PASÓ;0.712
+pruebas/test_pedidos_pytest;test_un_cliente_no_ve_el_pedido_de_otro;PASÓ;1.255
+pruebas/test_permisos_pytest;test_un_cliente_no_es_administrador;PASÓ;0.735
+pruebas/test_permisos_pytest;test_un_superusuario_si_es_administrador;PASÓ;0.615
+pruebas/test_permisos_pytest;test_un_usuario_del_grupo_administrador_lo_es;PASÓ;0.602
+pruebas/test_permisos_pytest;test_cliente_no_puede_cargar_datos_de_ejemplo;PASÓ;0.672
+pruebas/test_permisos_pytest;test_administrador_si_puede_cargar_datos_de_ejemplo;PASÓ;0.612
+pruebas/test_permisos_pytest;test_el_panel_exige_ser_administrador[/admin/];PASÓ;0.572
+pruebas/test_permisos_pytest;test_el_panel_exige_ser_administrador[/admin/app_catalogo/producto/];PASÓ;0.589
+pruebas/test_usuarios_pytest;test_registro_valido_no_tiene_errores;PASÓ;0.017
+pruebas/test_usuarios_pytest;test_registro_rechaza_datos_invalidos[sin usuario];PASÓ;0.006
+pruebas/test_usuarios_pytest;test_registro_rechaza_datos_invalidos[sin nombre];PASÓ;0.005
+pruebas/test_usuarios_pytest;test_registro_rechaza_datos_invalidos[correo malo];PASÓ;0.005
+pruebas/test_usuarios_pytest;test_registro_rechaza_datos_invalidos[tel\xe9fono con letras];PASÓ;0.007
+pruebas/test_usuarios_pytest;test_contrasenas_distintas;PASÓ;0.004
+pruebas/test_usuarios_pytest;test_registro_por_formulario_crea_usuario_y_rol;PASÓ;0.558
+pruebas/test_usuarios_pytest;test_perfil_exige_sesion;PASÓ;0.003
+pruebas/test_usuarios_pytest;test_perfil_con_sesion;PASÓ;0.548

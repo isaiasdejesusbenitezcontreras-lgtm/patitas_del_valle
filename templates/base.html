@@ -58,6 +58,7 @@
           <li class="nav-item"><a class="btn btn-nav text-nowrap" href="{% url 'registro' %}">Crear cuenta</a></li>
           {% endif %}
           {% if perms.app_catalogo.change_producto %}
+          <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'inicializar' %}">Cargar datos de ejemplo</a></li>
           <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'admin:index' %}">Administración</a></li>
           {% endif %}
           {# menu-derecha #}
