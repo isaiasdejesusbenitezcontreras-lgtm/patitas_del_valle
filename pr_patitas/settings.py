@@ -144,7 +144,7 @@ MEDIA_ROOT = BASE_DIR / 'media'
 from django.contrib.messages import constants as mensajes
 MESSAGE_TAGS = {mensajes.ERROR: 'danger',}
 
-LOGIN_URL = "/usuarios/login"
+LOGIN_URL = "login"
 SESSION_COOKIE_AGE = 60 * 60 * 24
 
 USE_THOUSAND_SEPARATOR = True

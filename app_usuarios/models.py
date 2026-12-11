@@ -5,7 +5,7 @@ class Perfil(models.Model):
     usuario = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,related_name='perfil')
     telefono = models.TextField(blank=True)
     direccion= models.CharField(max_length=200,blank=True, verbose_name="direccion")
-    barrios = models.TextField(blank=True)
+    barrio = models.TextField(blank=True)
     def __str__(self):
         return f"Perfil de {self.usuario.username}"
 

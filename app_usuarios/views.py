@@ -76,7 +76,7 @@ def registro(request):
                 usuario=usuario,
                 telefono=datos["telefono"],
                 direccion=datos["direccion"],
-                barrios=datos["barrio"],
+                barrio=datos["barrio"],
             )
             cliente, _ = crear_roles()
             usuario.groups.add(cliente)
