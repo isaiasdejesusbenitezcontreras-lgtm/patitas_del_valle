@@ -29,21 +29,19 @@ class Producto(models.Model):
         return self.nombre
 
 class Servicio(models.Model):
-    TIPOS=[
+    TIPOS = [
         ('PELUQUERIA', 'Peluquería'),
         ('VETERINARIA', 'Veterinaria'),
         ('PASEO', 'Paseo'),
-        
-        
     ]
 
     nombre = models.CharField(max_length=120)
-    tipo=models.CharField(max_length=20, choices=TIPOS)
+    tipo = models.CharField(max_length=20, choices=TIPOS)
     descripcion = models.TextField(blank=True, verbose_name='Descripción')
     precio = models.DecimalField(max_digits=10, decimal_places=2)
     duracion_minutos = models.PositiveIntegerField(default=60, verbose_name='Duración (minutos)')
-    imagen = models.ImageField(upload_to='servicios/', blank=True,)
-    activo=models.BooleanField(default=True,)
+    video = models.FileField(upload_to='servicios/videos/', blank=True, null=True, verbose_name='Video')
+    activo = models.BooleanField(default=True)
 
     class Meta:
         ordering = ['tipo', 'nombre']

@@ -14,7 +14,14 @@
         <span class="badge etiqueta mb-2">{{ servicio.get_tipo_display }}</span>
         <h5 class="card-title">{{ servicio.nombre }}</h5>
         <p class="card-text">{{ servicio.descripcion }}</p>
-        <p class="mb-1"><span class="precio">${{ servicio.precio|floatformat:0 }}</span> · {{ servicio.duracion_minutos }} min</p>
+        <p class="mb-3"><span class="precio">${{ servicio.precio|floatformat:0 }}</span> · {{ servicio.duracion_minutos }} min</p>
+
+        {% if servicio.video %}
+        <div class="ratio ratio-16x9 rounded-3 overflow-hidden">
+          <video src="{{ servicio.video.url }}" controls muted playsinline preload="metadata"
+            class="w-100 h-100 object-fit-cover"></video>
+        </div>
+        {% endif %}
       </div>
       <div class="card-footer bg-transparent border-0">
         <a class="btn btn-sm btn-success" href="{% url 'agendar' servicio.id %}">Agendar cita</a>
